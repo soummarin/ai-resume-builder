@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible problem in CareerForge AI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A concise description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to trigger the issue.
+      placeholder: |
+        1. Go to '...'
+        2. Run '...'
+        3. See error '...'
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Resume Studio
+        - Cover Letters
+        - ATS Analyzer
+        - Job Matching / Skills
+        - Interview Practice
+        - Portfolio
+        - Applications Tracker
+        - Auth / Account
+        - Database / Migrations
+        - Build / CI / Tests
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, Node version, OS, and whether this happens locally or on a deployed instance.
+      placeholder: "macOS, Node 22.14, Chrome 131"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Remove any API keys, tokens, or personal CV data before pasting.
+    validations:
+      required: false

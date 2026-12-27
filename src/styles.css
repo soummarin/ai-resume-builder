@@ -1,0 +1,179 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-display: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #101b2a;
+  --background-2: #142235;
+  --foreground: #f4f3ee;
+  --card: #19283a;
+  --card-foreground: #f4f3ee;
+  --popover: #203247;
+  --popover-foreground: #f4f3ee;
+  --primary: #76a99c;
+  --primary-foreground: #101b2a;
+  --secondary: #203247;
+  --secondary-foreground: #f4f3ee;
+  --muted: #203247;
+  --muted-foreground: #a8b6c5;
+  --accent: #d2b98b;
+  --accent-foreground: #101b2a;
+  --destructive: #d47e7e;
+  --destructive-foreground: #101b2a;
+  --success: #78b69a;
+  --warning: #d2b98b;
+  --border: #304154;
+  --input: #304154;
+  --ring: #76a99c;
+  --cyan: #76a99c;
+  --violet: #d2b98b;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    background: var(--background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  meter {
+    accent-color: var(--primary);
+  }
+  meter::-webkit-meter-bar {
+    background: var(--secondary);
+    border: 0;
+  }
+  meter::-webkit-meter-optimum-value {
+    background: var(--primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+@utility glass-strong {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+@utility gradient-text {
+  color: var(--primary);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: background 0.15s ease;
+}
+@utility btn-primary-hover {
+  background: color-mix(in oklab, var(--primary) 88%, white);
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--color-foreground);
+  transition: background 0.15s ease;
+}
+
+@utility noise {
+  position: relative;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: white !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .resume-print,
+  .resume-print * {
+    visibility: visible;
+  }
+  .resume-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border-radius: 0;
+    background: white;
+    color: #0f172a;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

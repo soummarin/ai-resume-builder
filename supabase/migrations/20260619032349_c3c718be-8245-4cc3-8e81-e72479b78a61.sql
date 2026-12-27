@@ -1,0 +1,2 @@
+REVOKE SELECT ON public.portfolios FROM anon;
+GRANT SELECT (id, user_id, slug, full_name, headline, about, links, skills, projects, experience, theme, is_published, created_at, updated_at) ON public.portfolios TO anon;
